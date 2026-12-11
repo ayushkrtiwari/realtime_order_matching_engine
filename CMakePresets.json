@@ -1,0 +1,67 @@
+{
+  "version": 3,
+  "cmakeMinimumRequired": {
+    "major": 3,
+    "minor": 21,
+    "patch": 0
+  },
+  "configurePresets": [
+    {
+      "name": "dev",
+      "displayName": "Development",
+      "generator": "Ninja",
+      "binaryDir": "${sourceDir}/build/dev",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Debug",
+        "CMAKE_EXPORT_COMPILE_COMMANDS": "ON",
+        "OME_BUILD_TESTS": "ON",
+        "OME_BUILD_BENCHMARKS": "ON",
+        "OME_ENABLE_ASAN": "OFF",
+        "OME_ENABLE_UBSAN": "OFF",
+        "OME_ENABLE_NATIVE_OPT": "OFF"
+      }
+    },
+    {
+      "name": "release",
+      "displayName": "Production release",
+      "generator": "Ninja",
+      "binaryDir": "${sourceDir}/build/release",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Release",
+        "CMAKE_EXPORT_COMPILE_COMMANDS": "ON",
+        "OME_BUILD_TESTS": "ON",
+        "OME_BUILD_BENCHMARKS": "ON",
+        "OME_ENABLE_ASAN": "OFF",
+        "OME_ENABLE_UBSAN": "OFF",
+        "OME_ENABLE_NATIVE_OPT": "ON"
+      }
+    }
+  ],
+  "buildPresets": [
+    {
+      "name": "dev",
+      "configurePreset": "dev"
+    },
+    {
+      "name": "release",
+      "configurePreset": "release"
+    }
+  ],
+  "testPresets": [
+    {
+      "name": "dev",
+      "configurePreset": "dev",
+      "output": {
+        "outputOnFailure": true
+      }
+    },
+    {
+      "name": "release",
+      "configurePreset": "release",
+      "output": {
+        "outputOnFailure": true
+      }
+    }
+  ]
+}
+
