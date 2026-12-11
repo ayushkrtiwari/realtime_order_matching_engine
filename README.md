@@ -51,3 +51,5 @@ pwsh -File scripts/check.ps1
 ```
 
 The script uses `dev` (Debug) and `release` (Release) CMake presets. See [CONTRIBUTING.md](CONTRIBUTING.md) for workflow, coding, testing, and pull-request expectations. Security reports follow [SECURITY.md](SECURITY.md).
+
+Until remote CI is re-enabled, the local check is the source of truth for validation.
